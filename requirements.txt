@@ -1,0 +1,18 @@
+# AI World Tracker — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# MCP framework
+mcp[cli]>=1.0.0
+
+# Google Gemini SDK (new unified SDK)
+google-genai>=1.0.0
+
+# Flask dashboard
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# HTTP requests
+requests>=2.31.0
+
+# Environment variable management
+python-dotenv>=1.0.0

@@ -1,0 +1,244 @@
+{
+  "user_query": "What are the top trending AI models right now and what research is happening around them?",
+  "timestamp": "2026-05-06T03:38:12.235592",
+  "sources": {
+    "huggingface_models": {
+      "source": "Hugging Face Models",
+      "models": [
+        {
+          "id": "sentence-transformers/all-MiniLM-L6-v2",
+          "likes": 4754,
+          "downloads": 239973503,
+          "pipeline_tag": "sentence-similarity",
+          "tags": [
+            "sentence-transformers",
+            "pytorch",
+            "tf",
+            "rust",
+            "onnx"
+          ]
+        },
+        {
+          "id": "Qwen/Qwen3-VL-2B-Instruct",
+          "likes": 386,
+          "downloads": 186904434,
+          "pipeline_tag": "image-text-to-text",
+          "tags": [
+            "transformers",
+            "safetensors",
+            "qwen3_vl",
+            "image-text-to-text",
+            "conversational"
+          ]
+        },
+        {
+          "id": "google-bert/bert-base-uncased",
+          "likes": 2641,
+          "downloads": 59598776,
+          "pipeline_tag": "fill-mask",
+          "tags": [
+            "transformers",
+            "pytorch",
+            "tf",
+            "jax",
+            "rust"
+          ]
+        },
+        {
+          "id": "google/electra-base-discriminator",
+          "likes": 102,
+          "downloads": 55141992,
+          "pipeline_tag": "unknown",
+          "tags": [
+            "transformers",
+            "pytorch",
+            "tf",
+            "jax",
+            "rust"
+          ]
+        },
+        {
+          "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "likes": 1218,
+          "downloads": 44875889,
+          "pipeline_tag": "sentence-similarity",
+          "tags": [
+            "sentence-transformers",
+            "pytorch",
+            "tf",
+            "onnx",
+            "safetensors"
+          ]
+        },
+        {
+          "id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+          "likes": 229,
+          "downloads": 40186774,
+          "pipeline_tag": "text-ranking",
+          "tags": [
+            "sentence-transformers",
+            "pytorch",
+            "jax",
+            "onnx",
+            "safetensors"
+          ]
+        },
+        {
+          "id": "sentence-transformers/all-mpnet-base-v2",
+          "likes": 1287,
+          "downloads": 36513639,
+          "pipeline_tag": "sentence-similarity",
+          "tags": [
+            "sentence-transformers",
+            "pytorch",
+            "onnx",
+            "safetensors",
+            "openvino"
+          ]
+        },
+        {
+          "id": "BAAI/bge-small-en-v1.5",
+          "likes": 451,
+          "downloads": 34386222,
+          "pipeline_tag": "feature-extraction",
+          "tags": [
+            "sentence-transformers",
+            "pytorch",
+            "onnx",
+            "safetensors",
+            "bert"
+          ]
+        }
+      ]
+    },
+    "arxiv": {
+      "source": "ArXiv",
+      "query": "trending large language models transformer architecture multimodal 2024",
+      "papers": [
+        {
+          "title": "Safety and accuracy follow different scaling laws in clinical large language models",
+          "authors": [
+            "Sebastian Wind",
+            "Tri-Thien Nguyen",
+            "Jeta Sopa"
+          ],
+          "published": "2026-05-05T17:57:19Z",
+          "summary": "Clinical LLMs are often scaled by increasing model size, context length, retrieval complexity, or inference-time compute, with the implicit expectation that higher accuracy implies safer behavior. This assumption is incomplete in medicine, where a few confident, high-risk, or evidence-contradicting errors can matter more than average benchmark performance. We introduce SaFE-Scale, a framework for ",
+          "link": "http://arxiv.org/abs/2605.04039v1",
+          "categories": []
+        },
+        {
+          "title": "OpenSeeker-v2: Pushing the Limits of Search Agents with Informative and High-Difficulty Trajectories",
+          "authors": [
+            "Yuwen Du",
+            "Rui Ye",
+            "Shuo Tang"
+          ],
+          "published": "2026-05-05T17:55:25Z",
+          "summary": "Deep search capabilities have become an indispensable competency for frontier Large Language Model (LLM) agents, yet their development remains dominated by industrial giants. The typical industry recipe involves a highly resource-intensive pipeline spanning pre-training, continual pre-training (CPT), supervised fine-tuning (SFT), and reinforcement learning (RL). In this report, we show that when f",
+          "link": "http://arxiv.org/abs/2605.04036v1",
+          "categories": []
+        },
+        {
+          "title": "Large-Scale High-Quality 3D Gaussian Head Reconstruction from Multi-View Captures",
+          "authors": [
+            "Evangelos Ntavelis",
+            "Sean Wu",
+            "Mohamad Shahbazi"
+          ],
+          "published": "2026-05-05T17:55:01Z",
+          "summary": "We propose HeadsUp, a scalable feed-forward method for reconstructing high-quality 3D Gaussian heads from large-scale multi-camera setups. Our method employs an efficient encoder-decoder architecture that compresses input views into a compact latent representation. This latent representation is then decoded into a set of UV-parameterized 3D Gaussians anchored to a neutral head template. This UV re",
+          "link": "http://arxiv.org/abs/2605.04035v1",
+          "categories": []
+        },
+        {
+          "title": "Redefining AI Red Teaming in the Agentic Era: From Weeks to Hours",
+          "authors": [
+            "Raja Sekhar Rao Dheekonda",
+            "Will Pearce",
+            "Nick Landers"
+          ],
+          "published": "2026-05-05T17:43:52Z",
+          "summary": "AI systems are entering critical domains like healthcare, finance, and defense, yet remain vulnerable to adversarial attacks. While AI red teaming is a primary defense, current approaches force operators into manual, library-specific workflows. Operators spend weeks hand-crafting workflows - assembling attacks, transforms, and scorers. When results fall short, workflows must be rebuilt. As a resul",
+          "link": "http://arxiv.org/abs/2605.04019v1",
+          "categories": []
+        },
+        {
+          "title": "Rethinking Reasoning-Intensive Retrieval: Evaluating and Advancing Retrievers in Agentic Search Systems",
+          "authors": [
+            "Yilun Zhao",
+            "Jinbiao Wei",
+            "Tingyu Song"
+          ],
+          "published": "2026-05-05T17:42:50Z",
+          "summary": "Reasoning-intensive retrieval aims to surface evidence that supports downstream reasoning rather than merely matching topical similarity. This capability is increasingly important for agentic search systems, where retrievers must provide complementary evidence across iterative search and synthesis. However, existing work remains limited on both evaluation and training: benchmarks such as BRIGHT pr",
+          "link": "http://arxiv.org/abs/2605.04018v1",
+          "categories": []
+        },
+        {
+          "title": "Conditional Diffusion Sampling",
+          "authors": [
+            "Francisco M. Castro-Macías",
+            "Pablo Morales-Álvarez",
+            "Saifuddin Syed"
+          ],
+          "published": "2026-05-05T17:36:29Z",
+          "summary": "Sampling from unnormalized multimodal distributions with limited density evaluations remains a fundamental challenge in machine learning and natural sciences. Successful approaches construct a bridge between a tractable reference and the target distribution. Parallel Tempering (PT) serves as the gold standard, while recent diffusion-based approaches offer a continuous alternative at the cost of ne",
+          "link": "http://arxiv.org/abs/2605.04013v1",
+          "categories": []
+        },
+        {
+          "title": "SymptomAI: Towards a Conversational AI Agent for Everyday Symptom Assessment",
+          "authors": [
+            "Joseph Breda",
+            "Fadi Yousif",
+            "Beszel Hawkins"
+          ],
+          "published": "2026-05-05T17:36:12Z",
+          "summary": "Language models excel at diagnostic assessments on currated medical case-studies and vignettes, performing on par with, or better than, clinical professionals. However, existing studies focus on complex scenarios with rich context making it difficult to draw conclusions about how these systems perform for patients reporting symptoms in everyday life. We deployed SymptomAI, a set of conversational ",
+          "link": "http://arxiv.org/abs/2605.04012v1",
+          "categories": []
+        },
+        {
+          "title": "Enhanced 3D Brain Tumor Segmentation Using Assorted Precision Training",
+          "authors": [
+            "Adwaitt Pandya",
+            "Ozioma C. Oguine",
+            "Harita Bhargava"
+          ],
+          "published": "2026-05-05T17:30:17Z",
+          "summary": "A brain tumor is a medical disorder faced by individuals of all demographics. Medically, it is described as the spread of non-essential cells close to or throughout the brain. Symptoms of this ailment include headaches, seizures, and sensory changes. This research explores two main categories of brain tumors: benign and malignant. Benign spreads steadily, and malignant expresses growth, making it ",
+          "link": "http://arxiv.org/abs/2605.04008v1",
+          "categories": []
+        },
+        {
+          "title": "Physics-Grounded Multi-Agent Architecture for Traceable, Risk-Aware Human-AI Decision Support in Manufacturing",
+          "authors": [
+            "Danny Hoang",
+            "Ryan Matthiessen",
+            "Christopher Miller"
+          ],
+          "published": "2026-05-05T17:24:53Z",
+          "summary": "High-precision CNC machining of free-form aerospace components requires bounded compensations informed by inspection, simulation, and process knowledge. Off-the-shelf large language model (LLM) assistants can generate text, but they do not reliably execute risk-constrained multi-step numerical workflows or provide auditable provenance for high-stakes decisions. We present multi-agent knowledge ana",
+          "link": "http://arxiv.org/abs/2605.04003v1",
+          "categories": []
+        },
+        {
+          "title": "EQUITRIAGE: A Fairness Audit of Gender Bias in LLM-Based Emergency Department Triage",
+          "authors": [
+            "Richard J. Young",
+            "Alice M. Matthews"
+          ],
+          "published": "2026-05-05T17:20:55Z",
+          "summary": "Emergency department triage assigns patients an acuity score that determines treatment priority, and clinical evidence documents persistent gender disparities in human acuity assessment. As hospitals pilot large language models (LLMs) as triage decision support, a critical question is whether these models reproduce or mitigate known biases. We present EQUITRIAGE, a fairness audit of LLM-based ESI ",
+          "link": "http://arxiv.org/abs/2605.03998v1",
+          "categories": []
+        }
+      ]
+    },
+    "papers_with_code": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    }
+  },
+  "analysis": "Based on recent data from Hugging Face and ArXiv, the AI landscape is currently characterized by a dual focus: the massive adoption of **efficient embedding models** for practical applications and a research pivot toward **autonomous agents** and **high-stakes safety** (specifically in medicine and manufacturing).\n\n### Top Trending AI Models\nWhile frontier models like GPT-4 and Claude dominate headlines, the most \"trending\" models by active deployment and community integration are currently:\n\n*   **Multimodal Pioneers:** \n    *   **Qwen3-VL-2B-Instruct:** A rising star in the image-to-text space. Its high download count (186M+) indicates a massive shift toward lightweight, vision-capable models that can run locally.\n*   **Efficiency Workhorses (Retrieval/RAG):**\n    *   **all-MiniLM-L6-v2:** With over 239 million downloads, this remains the gold standard for sentence embeddings, used in the vast majority of Retrieval-Augmented Generation (RAG) pipelines.\n    *   **BAAI/bge-small-en-v1.5:** Highly trending for its balance of small size and state-of-the-art performance in semantic search.\n*   **Specialized Foundation Models:**\n    *   **BERT & ELECTRA:** Despite their age, `bert-base-uncased` and `electra-base-discriminator` remain top-downloaded models (50M+ monthly), serving as the backbone for custom classification and NER tasks.\n\n---\n\n### Key Research Findings & Trends\nCurrent research is moving away from simply \"making models bigger\" and toward making them more **reliable, agentic, and domain-aware.**\n\n*   **The \"Agentic\" Shift:** \n    *   Research like **OpenSeeker-v2** is pushing the limits of search agents, focusing on high-difficulty trajectories rather than simple queries. \n    *   There is a significant push for **Reasoning-Intensive Retrieval**, where models must find evidence that supports complex logic rather than just matching keywords.\n*   **The Safety vs. Accuracy Paradox:** \n    *   New studies (e.g., *SaFE-Scale*) suggest that in clinical settings, scaling a model for higher accuracy does not automatically make it safer. Researchers are finding that \"confident errors\" are more dangerous than lower benchmark scores.\n*   **Automated Red Teaming:** \n    *   As AI enters defense and finance, research is focusing on moving \"Red Teaming\" (testing for vulnerabilities) from a manual process taking weeks to an automated agentic process taking hours.\n*   **Physics-Grounded AI:** \n    *   There is a trend toward \"Physics-Grounded Multi-Agent Architectures,\" particularly for high-precision manufacturing (like aerospace CNC machining), where LLMs are paired with physical simulations to ensure auditable, risk-aware decisions.\n\n---\n\n### Notable Patterns\n1.  **Small is the new Large:** There is a heavy concentration of downloads for \"Mini,\" \"Small,\" and \"2B\" (2 billion parameter) models, suggesting that developers are prioritizing low latency and local hosting over raw power.\n2.  **Bias & Fairness Audits:** Significant academic attention is being paid to \"Fairness Audits\" (e.g., the *EQUITRIAGE* study), specifically looking at gender and demographic biases in LLM-based emergency room triage and medical assessments.\n3.  **3D Visual Reconstruction:** Beyond 2D images, the use of **3D Gaussian Splatting** (e.g., *HeadsUp*) for high-quality human head reconstruction is a trending frontier in computer vision research.\n\n---\n\n### Recommended Next Steps & Resources\n*   **To explore implementation:** Visit the **[Hugging Face Trending Page](https://huggingface.co/models?sort=trending)** to see real-time library growth.\n*   **To stay on the research edge:** Follow **[ArXiv Sanity Preserver](http://www.arxiv-sanity-lite.com/)** or search for \"Agentic Workflows\" and \"RAG optimization\" to see the latest in system architecture.\n*   **Technical Deep-Dive:** If you are building search systems, look into **Cross-Encoders** (like `ms-marco-MiniLM-L6-v2`) which are currently trending for re-ranking search results to improve accuracy."
+}

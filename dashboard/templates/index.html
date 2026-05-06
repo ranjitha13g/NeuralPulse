@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuralPulse — Real-Time AI Intelligence</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <!-- Marked -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@11.2.0/marked.min.js"></script>
+  <!-- NeuralPulse Styles -->
+  <link href="/static/css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+<!-- ════════════════════════════ SIDEBAR ════════════════════════════ -->
+<aside class="sidebar">
+
+  <div class="sidebar-brand">
+    <a class="brand-logo" href="#">
+      <div class="brand-icon"><i class="bi bi-activity text-white"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">NeuralPulse</span>
+        <span class="brand-tagline">AI Intelligence</span>
+      </div>
+    </a>
+  </div>
+
+  <nav class="sidebar-nav">
+    <span class="nav-section-label">Dashboard</span>
+    <a href="#overview" class="nav-link active" data-section="overview">
+      <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
+    </a>
+
+    <span class="nav-section-label">Data Sources</span>
+    <a href="#models" class="nav-link" data-section="models">
+      <i class="bi bi-cpu-fill"></i><span>HF Models</span>
+    </a>
+    <a href="#datasets" class="nav-link" data-section="datasets">
+      <i class="bi bi-database-fill"></i><span>Datasets</span>
+    </a>
+    <a href="#arxiv" class="nav-link" data-section="arxiv">
+      <i class="bi bi-journal-text"></i><span>ArXiv Papers</span>
+    </a>
+    <a href="#pwc" class="nav-link" data-section="pwc">
+      <i class="bi bi-github"></i><span>Papers w/ Code</span>
+    </a>
+
+    <span class="nav-section-label">Intelligence</span>
+    <a href="#analysis" class="nav-link" data-section="analysis">
+      <i class="bi bi-stars"></i><span>Gemini Analysis</span>
+    </a>
+    <a href="#agent" class="nav-link" data-section="agent">
+      <i class="bi bi-terminal-fill"></i><span>Agent Feed</span>
+      <span id="nav-agent-badge" class="ms-auto badge rounded-pill d-none" style="background:rgba(72,187,120,.2);color:#48bb78;font-size:.6rem">LIVE</span>
+    </a>
+
+    <span class="nav-section-label">Storage</span>
+    <a href="#files" class="nav-link" data-section="files">
+      <i class="bi bi-folder2-open"></i><span>File Manager</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <span class="pulse-dot"></span>
+      <span style="color:var(--text-secondary);font-size:.72rem">Dashboard live</span>
+    </div>
+    <div id="clock" style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text-muted)"></div>
+  </div>
+</aside>
+
+<!-- ════════════════════════════ MAIN ════════════════════════════ -->
+<main class="main-content">
+
+  <!-- Top bar -->
+  <div class="topbar d-flex align-items-center justify-content-between">
+    <div>
+      <div class="topbar-title">Real-Time <span>AI Intelligence</span></div>
+      <div style="font-size:.72rem;color:var(--text-muted);margin-top:2px">
+        Powered by Hugging Face &middot; ArXiv &middot; Papers With Code &middot; Gemini
+      </div>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+      <span id="last-updated" class="badge" style="background:rgba(99,179,237,.1);color:var(--accent-blue);border:1px solid rgba(99,179,237,.2);font-size:.72rem;font-weight:500"></span>
+      <button class="btn btn-sm btn-primary" onclick="refreshAll()">
+        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- ── OVERVIEW ── -->
+  <section id="overview">
+    <div class="section-heading"><i class="bi bi-grid-1x2 me-1"></i>At a Glance</div>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-3">
+        <div class="stat-card slide-in">
+          <div class="stat-icon blue"><i class="bi bi-cpu-fill"></i></div>
+          <div><div id="stat-models" class="stat-value">—</div><div class="stat-label">Top HF Models</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card slide-in" style="animation-delay:.06s">
+          <div class="stat-icon green"><i class="bi bi-journal-text"></i></div>
+          <div><div id="stat-papers" class="stat-value">—</div><div class="stat-label">Papers · 48 h</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card slide-in" style="animation-delay:.12s">
+          <div class="stat-icon yellow"><i class="bi bi-database-fill"></i></div>
+          <div><div id="stat-datasets" class="stat-value">—</div><div class="stat-label">Top Datasets</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card slide-in" style="animation-delay:.18s">
+          <div class="stat-icon pink"><i class="bi bi-folder2-open"></i></div>
+          <div><div id="stat-files" class="stat-value">—</div><div class="stat-label">Saved Reports</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-heading"><i class="bi bi-bar-chart-fill me-1"></i>Visual Insights</div>
+    <div class="row g-3 mb-2">
+      <div class="col-lg-8">
+        <div class="prefab-card h-100">
+          <div class="prefab-card-header">
+            <i class="bi bi-bar-chart-fill me-2" style="color:var(--accent-blue)"></i>
+            Model Downloads — Top 10
+            <span class="source-pill hf ms-2"><i class="bi bi-heart-fill"></i> HuggingFace</span>
+          </div>
+          <div class="prefab-card-body chart-container" style="height:270px">
+            <canvas id="downloadsChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="prefab-card h-100">
+          <div class="prefab-card-header">
+            <i class="bi bi-pie-chart-fill me-2" style="color:var(--accent-yellow)"></i>
+            Pipeline Distribution
+          </div>
+          <div class="prefab-card-body chart-container" style="height:270px">
+            <canvas id="pipelineChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HF MODELS ── -->
+  <section id="models" class="mt-5">
+    <div class="section-heading"><i class="bi bi-cpu-fill me-1"></i>Hugging Face — Top Models by Downloads</div>
+    <div class="prefab-card">
+      <div class="prefab-card-header d-flex justify-content-between align-items-center">
+        <span class="source-pill hf"><i class="bi bi-cpu-fill"></i> HuggingFace Models</span>
+        <div class="d-flex gap-2">
+          <input class="form-control form-control-sm" style="width:160px" placeholder="Filter…" oninput="filterTable('models-table', this.value)" />
+          <button class="btn btn-sm btn-outline-success" onclick="saveCurrentData('models')">
+            <i class="bi bi-cloud-download me-1"></i>Save
+          </button>
+        </div>
+      </div>
+      <div class="prefab-card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0" id="models-table">
+            <thead><tr>
+              <th style="width:36px">#</th><th>Model</th><th>Pipeline</th>
+              <th>&#9829; Likes</th><th>&#8681; Downloads</th><th>Tags</th>
+            </tr></thead>
+            <tbody id="models-tbody">
+              <tr><td colspan="6" class="text-center py-5">
+                <div class="spinner-border spinner-border-sm me-2" style="color:var(--accent-blue)"></div>
+                <span style="color:var(--text-muted)">Fetching from Hugging Face…</span>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DATASETS ── -->
+  <section id="datasets" class="mt-5">
+    <div class="section-heading"><i class="bi bi-database-fill me-1"></i>Hugging Face — Top Datasets by Downloads</div>
+    <div class="prefab-card">
+      <div class="prefab-card-header d-flex justify-content-between align-items-center">
+        <span class="source-pill hf"><i class="bi bi-database-fill"></i> HuggingFace Datasets</span>
+        <button class="btn btn-sm btn-outline-success" onclick="saveCurrentData('datasets')">
+          <i class="bi bi-cloud-download me-1"></i>Save
+        </button>
+      </div>
+      <div class="prefab-card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0" id="datasets-table">
+            <thead><tr>
+              <th style="width:36px">#</th><th>Dataset</th>
+              <th>&#9829; Likes</th><th>&#8681; Downloads</th><th>Tags</th>
+            </tr></thead>
+            <tbody id="datasets-tbody">
+              <tr><td colspan="5" class="text-center py-5">
+                <div class="spinner-border spinner-border-sm me-2" style="color:var(--accent-blue)"></div>
+                <span style="color:var(--text-muted)">Fetching datasets…</span>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ARXIV ── -->
+  <section id="arxiv" class="mt-5">
+    <div class="section-heading"><i class="bi bi-journal-text me-1"></i>ArXiv — Recent Papers (cs.AI · cs.LG · cs.CL)</div>
+    <div class="prefab-card">
+      <div class="prefab-card-header d-flex justify-content-between align-items-center">
+        <span class="source-pill arxiv"><i class="bi bi-journal-text"></i> ArXiv · 48 h window</span>
+        <div class="d-flex gap-2">
+          <input id="arxiv-query" class="form-control form-control-sm" style="width:200px"
+            placeholder="Topic…" value="large language model" />
+          <button class="btn btn-sm btn-primary" onclick="loadArxiv()"><i class="bi bi-search me-1"></i>Search</button>
+          <button class="btn btn-sm btn-outline-success" onclick="saveCurrentData('arxiv')">
+            <i class="bi bi-cloud-download me-1"></i>Save
+          </button>
+        </div>
+      </div>
+      <div class="prefab-card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0" id="arxiv-table">
+            <thead><tr>
+              <th style="width:42%">Title &amp; Abstract</th>
+              <th>Authors</th><th>Date</th><th>Categories</th>
+            </tr></thead>
+            <tbody id="arxiv-tbody">
+              <tr><td colspan="4" class="text-center py-5">
+                <div class="spinner-border spinner-border-sm me-2" style="color:var(--accent-blue)"></div>
+                <span style="color:var(--text-muted)">Fetching from ArXiv…</span>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAPERS WITH CODE ── -->
+  <section id="pwc" class="mt-5">
+    <div class="section-heading"><i class="bi bi-github me-1"></i>Papers With Code — Trending by GitHub Stars</div>
+    <div class="prefab-card">
+      <div class="prefab-card-header d-flex justify-content-between align-items-center">
+        <span class="source-pill pwc"><i class="bi bi-github"></i> Papers With Code</span>
+        <button class="btn btn-sm btn-outline-success" onclick="saveCurrentData('pwc')">
+          <i class="bi bi-cloud-download me-1"></i>Save
+        </button>
+      </div>
+      <div class="prefab-card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0" id="pwc-table">
+            <thead><tr>
+              <th style="width:52%">Paper</th><th>&#11088; Stars</th><th>Date</th><th>ArXiv</th>
+            </tr></thead>
+            <tbody id="pwc-tbody">
+              <tr><td colspan="4" class="text-center py-5">
+                <div class="spinner-border spinner-border-sm me-2" style="color:var(--accent-blue)"></div>
+                <span style="color:var(--text-muted)">Fetching from Papers With Code…</span>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GEMINI ANALYSIS ── -->
+  <section id="analysis" class="mt-5">
+    <div class="section-heading"><i class="bi bi-stars me-1"></i>Gemini AI Analysis</div>
+    <div class="prefab-card">
+      <div class="prefab-card-header">
+        <i class="bi bi-stars me-2" style="color:var(--accent-indigo)"></i>
+        Ask Gemini about the AI Landscape
+      </div>
+      <div class="prefab-card-body">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <label class="form-label">&#128203; Data to Analyse</label>
+            <textarea id="analysis-content" class="form-control" rows="9"
+              placeholder="Paste JSON or text — or click Save on any table to auto-populate…"
+              style="font-family:'JetBrains Mono',monospace;font-size:.78rem;resize:vertical"></textarea>
+            <label class="form-label mt-3">&#128172; Your Question</label>
+            <textarea id="analysis-question" class="form-control" rows="3"
+              placeholder="e.g. What are the top 3 AI trends right now?">What are the top 3 most impactful AI trends visible in this data?</textarea>
+            <button class="btn btn-primary mt-3 w-100 py-2" onclick="runGeminiAnalysis()">
+              <i class="bi bi-stars me-2"></i>Analyse with Gemini
+            </button>
+          </div>
+          <div class="col-lg-7">
+            <label class="form-label">&#129504; Gemini Response</label>
+            <div class="analysis-output" id="analysis-output">
+              <div style="color:var(--text-muted);text-align:center;padding-top:3rem">
+                <i class="bi bi-robot" style="font-size:3rem;opacity:.4"></i>
+                <p class="mt-3 mb-0" style="font-size:.9rem">Gemini analysis will appear here.</p>
+                <p style="font-size:.78rem;opacity:.6">Paste data above and ask a question to get started.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AGENT LIVE FEED ── -->
+  <section id="agent" class="mt-5">
+    <div class="section-heading">
+      <i class="bi bi-terminal-fill me-1"></i>Agent Live Feed
+      <span id="agent-status-dot" class="ms-1">
+        <i class="bi bi-circle" style="color:var(--text-muted);font-size:.6rem" title="Waiting…"></i>
+      </span>
+    </div>
+    <div class="prefab-card">
+      <div class="prefab-card-header d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+          <span style="font-weight:700">Terminal Agent Results</span>
+          <div id="agent-meta" class="d-none d-flex align-items-center gap-2">
+            <span style="color:var(--text-muted);font-size:.75rem">Query:</span>
+            <span id="agent-query" class="tag-badge"></span>
+            <span style="color:var(--text-muted);font-size:.75rem">Sources:</span>
+            <span id="agent-sources"></span>
+          </div>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+          <span id="agent-last-received" class="badge" style="background:rgba(72,187,120,.1);color:var(--accent-green);border:1px solid rgba(72,187,120,.2);font-size:.7rem"></span>
+          <button class="btn btn-sm btn-outline-secondary" onclick="clearAgentFeed()">
+            <i class="bi bi-x-lg"></i> Clear
+          </button>
+        </div>
+      </div>
+      <div class="prefab-card-body">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="analysis-output" id="agent-analysis" style="min-height:320px">
+              <div style="color:var(--text-muted);text-align:center;padding-top:3rem" id="agent-placeholder">
+                <i class="bi bi-terminal" style="font-size:3rem;opacity:.3"></i>
+                <p class="mt-3 mb-1" style="font-size:.9rem">Waiting for the terminal agent…</p>
+                <p style="font-size:.78rem;opacity:.55">Run <code style="color:var(--accent-pink)">python agent.py</code> and type any query about the AI world.</p>
+                <div class="mt-3 p-3" style="background:rgba(99,179,237,.04);border:1px solid rgba(99,179,237,.12);border-radius:8px;font-size:.78rem;max-width:400px;margin:1rem auto 0">
+                  <strong style="color:var(--accent-blue)">Example queries:</strong>
+                  <ul class="mt-2 mb-0 text-start" style="color:var(--text-secondary)">
+                    <li>What are the top trending AI models right now?</li>
+                    <li>Summarise the latest LLM research papers</li>
+                    <li>What is happening in multimodal AI research?</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span style="font-weight:700;font-size:.82rem;color:var(--text-secondary)">
+                <i class="bi bi-archive me-1"></i>Saved Reports
+              </span>
+              <button class="btn btn-sm btn-outline-primary" onclick="loadFiles()" title="Refresh">
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
+            </div>
+            <div id="agent-file-list" style="font-size:.82rem;color:var(--text-muted)">
+              No reports saved yet.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FILE MANAGER ── -->
+  <section id="files" class="mt-5 mb-5">
+    <div class="section-heading"><i class="bi bi-folder2-open me-1"></i>File Manager — Saved Reports</div>
+    <div class="prefab-card">
+      <div class="prefab-card-header d-flex justify-content-between align-items-center">
+        <span style="font-weight:700">Local Storage — <span style="color:var(--text-muted);font-weight:400">./data/</span></span>
+        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#createFileModal">
+          <i class="bi bi-plus-circle me-1"></i>New File
+        </button>
+      </div>
+      <div class="prefab-card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0" id="files-table">
+            <thead><tr>
+              <th>Filename</th><th>Category</th><th>Description</th>
+              <th>Size</th><th>Updated</th><th style="width:100px">Actions</th>
+            </tr></thead>
+            <tbody id="files-tbody">
+              <tr><td colspan="6" class="text-center py-4" style="color:var(--text-muted)">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ════════════════════════════ MODALS ════════════════════════════ -->
+
+<!-- Create File -->
+<div class="modal fade" id="createFileModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-file-earmark-plus me-2" style="color:var(--accent-blue)"></i>Create New File
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Filename</label>
+          <input id="new-filename" class="form-control" placeholder="e.g. ai_report.json" />
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col">
+            <label class="form-label">Category</label>
+            <select id="new-category" class="form-select">
+              <option value="general">General</option>
+              <option value="models">Models</option>
+              <option value="papers">Papers</option>
+              <option value="datasets">Datasets</option>
+              <option value="analysis">Analysis</option>
+            </select>
+          </div>
+          <div class="col">
+            <label class="form-label">Description</label>
+            <input id="new-description" class="form-control" placeholder="Short description" />
+          </div>
+        </div>
+        <label class="form-label">Content <span style="color:var(--text-muted)">(JSON or plain text)</span></label>
+        <textarea id="new-content" class="form-control" rows="10"
+          style="font-family:'JetBrains Mono',monospace;font-size:.78rem"
+          placeholder='{"key": "value"}'></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="createFile()">
+          <i class="bi bi-save me-1"></i>Save File
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- View / Edit File -->
+<div class="modal fade" id="viewFileModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-file-earmark-text me-2" style="color:var(--accent-cyan)"></i>
+          <span id="view-filename-title" style="font-family:'JetBrains Mono',monospace;font-size:.9rem"></span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <textarea id="view-content" class="form-control" rows="22"
+          style="font-family:'JetBrains Mono',monospace;font-size:.78rem;resize:vertical"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-outline-warning" onclick="updateFile()">
+          <i class="bi bi-pencil me-1"></i>Update
+        </button>
+        <button type="button" class="btn btn-outline-danger" onclick="deleteFile()">
+          <i class="bi bi-trash me-1"></i>Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="toastEl" class="toast align-items-center border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold" id="toast-msg"></div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- NeuralPulse JS -->
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

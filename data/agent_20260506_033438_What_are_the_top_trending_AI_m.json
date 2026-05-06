@@ -1,0 +1,138 @@
+{
+  "user_query": "What are the top trending AI models right now and what research is happening around them?",
+  "timestamp": "2026-05-06T03:34:19.621104",
+  "sources": {
+    "huggingface_models": {
+      "error": "400 Client Error: Bad Request for url: https://huggingface.co/api/models?sort=trending&limit=8&direction=-1"
+    },
+    "arxiv": {
+      "source": "ArXiv",
+      "query": "large language models diffusion models transformers state-of-the-art",
+      "papers": [
+        {
+          "title": "Safety and accuracy follow different scaling laws in clinical large language models",
+          "authors": [
+            "Sebastian Wind",
+            "Tri-Thien Nguyen",
+            "Jeta Sopa"
+          ],
+          "published": "2026-05-05T17:57:19Z",
+          "summary": "Clinical LLMs are often scaled by increasing model size, context length, retrieval complexity, or inference-time compute, with the implicit expectation that higher accuracy implies safer behavior. This assumption is incomplete in medicine, where a few confident, high-risk, or evidence-contradicting errors can matter more than average benchmark performance. We introduce SaFE-Scale, a framework for ",
+          "link": "http://arxiv.org/abs/2605.04039v1",
+          "categories": []
+        },
+        {
+          "title": "OpenSeeker-v2: Pushing the Limits of Search Agents with Informative and High-Difficulty Trajectories",
+          "authors": [
+            "Yuwen Du",
+            "Rui Ye",
+            "Shuo Tang"
+          ],
+          "published": "2026-05-05T17:55:25Z",
+          "summary": "Deep search capabilities have become an indispensable competency for frontier Large Language Model (LLM) agents, yet their development remains dominated by industrial giants. The typical industry recipe involves a highly resource-intensive pipeline spanning pre-training, continual pre-training (CPT), supervised fine-tuning (SFT), and reinforcement learning (RL). In this report, we show that when f",
+          "link": "http://arxiv.org/abs/2605.04036v1",
+          "categories": []
+        },
+        {
+          "title": "Large-Scale High-Quality 3D Gaussian Head Reconstruction from Multi-View Captures",
+          "authors": [
+            "Evangelos Ntavelis",
+            "Sean Wu",
+            "Mohamad Shahbazi"
+          ],
+          "published": "2026-05-05T17:55:01Z",
+          "summary": "We propose HeadsUp, a scalable feed-forward method for reconstructing high-quality 3D Gaussian heads from large-scale multi-camera setups. Our method employs an efficient encoder-decoder architecture that compresses input views into a compact latent representation. This latent representation is then decoded into a set of UV-parameterized 3D Gaussians anchored to a neutral head template. This UV re",
+          "link": "http://arxiv.org/abs/2605.04035v1",
+          "categories": []
+        },
+        {
+          "title": "Redefining AI Red Teaming in the Agentic Era: From Weeks to Hours",
+          "authors": [
+            "Raja Sekhar Rao Dheekonda",
+            "Will Pearce",
+            "Nick Landers"
+          ],
+          "published": "2026-05-05T17:43:52Z",
+          "summary": "AI systems are entering critical domains like healthcare, finance, and defense, yet remain vulnerable to adversarial attacks. While AI red teaming is a primary defense, current approaches force operators into manual, library-specific workflows. Operators spend weeks hand-crafting workflows - assembling attacks, transforms, and scorers. When results fall short, workflows must be rebuilt. As a resul",
+          "link": "http://arxiv.org/abs/2605.04019v1",
+          "categories": []
+        },
+        {
+          "title": "Rethinking Reasoning-Intensive Retrieval: Evaluating and Advancing Retrievers in Agentic Search Systems",
+          "authors": [
+            "Yilun Zhao",
+            "Jinbiao Wei",
+            "Tingyu Song"
+          ],
+          "published": "2026-05-05T17:42:50Z",
+          "summary": "Reasoning-intensive retrieval aims to surface evidence that supports downstream reasoning rather than merely matching topical similarity. This capability is increasingly important for agentic search systems, where retrievers must provide complementary evidence across iterative search and synthesis. However, existing work remains limited on both evaluation and training: benchmarks such as BRIGHT pr",
+          "link": "http://arxiv.org/abs/2605.04018v1",
+          "categories": []
+        },
+        {
+          "title": "Conditional Diffusion Sampling",
+          "authors": [
+            "Francisco M. Castro-Macías",
+            "Pablo Morales-Álvarez",
+            "Saifuddin Syed"
+          ],
+          "published": "2026-05-05T17:36:29Z",
+          "summary": "Sampling from unnormalized multimodal distributions with limited density evaluations remains a fundamental challenge in machine learning and natural sciences. Successful approaches construct a bridge between a tractable reference and the target distribution. Parallel Tempering (PT) serves as the gold standard, while recent diffusion-based approaches offer a continuous alternative at the cost of ne",
+          "link": "http://arxiv.org/abs/2605.04013v1",
+          "categories": []
+        },
+        {
+          "title": "SymptomAI: Towards a Conversational AI Agent for Everyday Symptom Assessment",
+          "authors": [
+            "Joseph Breda",
+            "Fadi Yousif",
+            "Beszel Hawkins"
+          ],
+          "published": "2026-05-05T17:36:12Z",
+          "summary": "Language models excel at diagnostic assessments on currated medical case-studies and vignettes, performing on par with, or better than, clinical professionals. However, existing studies focus on complex scenarios with rich context making it difficult to draw conclusions about how these systems perform for patients reporting symptoms in everyday life. We deployed SymptomAI, a set of conversational ",
+          "link": "http://arxiv.org/abs/2605.04012v1",
+          "categories": []
+        },
+        {
+          "title": "Enhanced 3D Brain Tumor Segmentation Using Assorted Precision Training",
+          "authors": [
+            "Adwaitt Pandya",
+            "Ozioma C. Oguine",
+            "Harita Bhargava"
+          ],
+          "published": "2026-05-05T17:30:17Z",
+          "summary": "A brain tumor is a medical disorder faced by individuals of all demographics. Medically, it is described as the spread of non-essential cells close to or throughout the brain. Symptoms of this ailment include headaches, seizures, and sensory changes. This research explores two main categories of brain tumors: benign and malignant. Benign spreads steadily, and malignant expresses growth, making it ",
+          "link": "http://arxiv.org/abs/2605.04008v1",
+          "categories": []
+        },
+        {
+          "title": "Physics-Grounded Multi-Agent Architecture for Traceable, Risk-Aware Human-AI Decision Support in Manufacturing",
+          "authors": [
+            "Danny Hoang",
+            "Ryan Matthiessen",
+            "Christopher Miller"
+          ],
+          "published": "2026-05-05T17:24:53Z",
+          "summary": "High-precision CNC machining of free-form aerospace components requires bounded compensations informed by inspection, simulation, and process knowledge. Off-the-shelf large language model (LLM) assistants can generate text, but they do not reliably execute risk-constrained multi-step numerical workflows or provide auditable provenance for high-stakes decisions. We present multi-agent knowledge ana",
+          "link": "http://arxiv.org/abs/2605.04003v1",
+          "categories": []
+        },
+        {
+          "title": "EQUITRIAGE: A Fairness Audit of Gender Bias in LLM-Based Emergency Department Triage",
+          "authors": [
+            "Richard J. Young",
+            "Alice M. Matthews"
+          ],
+          "published": "2026-05-05T17:20:55Z",
+          "summary": "Emergency department triage assigns patients an acuity score that determines treatment priority, and clinical evidence documents persistent gender disparities in human acuity assessment. As hospitals pilot large language models (LLMs) as triage decision support, a critical question is whether these models reproduce or mitigate known biases. We present EQUITRIAGE, a fairness audit of LLM-based ESI ",
+          "link": "http://arxiv.org/abs/2605.03998v1",
+          "categories": []
+        }
+      ]
+    },
+    "papers_with_code": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    }
+  },
+  "analysis": "Based on recent research data and emerging publications, the AI landscape is shifting away from general-purpose chatbots toward **autonomous agents, deep search systems, and high-stakes clinical applications.**\n\nWhile specific leaderboard APIs (Hugging Face) are currently facing connection issues, the latest research from ArXiv provides a clear picture of what is trending in the developer and research communities.\n\n### **1. Top Trending Models & Architectures**\n\nBased on the latest technical reports, the following models and frameworks are at the forefront:\n\n*   **OpenSeeker-v2:** A frontier-class LLM agent focused on \"Deep Search.\" It utilizes a complex pipeline of pre-training, continual pre-training (CPT), supervised fine-tuning (SFT), and reinforcement learning (RL) to handle high-difficulty information trajectories.\n*   **HeadsUp:** A new scalable feed-forward method for high-quality **3D Gaussian Head Reconstruction.** It uses encoder-decoder architectures to create 3D avatars from multi-view captures, trending in the computer vision and metaverse space.\n*   **SymptomAI:** A specialized conversational agent designed for real-world medical symptom assessment, moving beyond theoretical medical case studies to actual patient interaction.\n*   **Agentic Search Systems:** There is a massive trend toward \"reasoning-intensive retrieval\" models that don't just find matches but surface evidence to support complex multi-step reasoning.\n\n---\n\n### **2. Key Research Findings**\n\nResearch is currently focused on making AI more reliable, auditable, and faster to secure.\n\n*   **Safety vs. Accuracy Scaling:** New research (e.g., *SaFE-Scale*) suggests that scaling model size or context length improves accuracy but does not automatically improve safety. In clinical settings, \"scaling laws\" for safety appear to operate differently than performance laws.\n*   **Automated Red Teaming:** As AI systems become \"agentic\" (capable of taking actions), traditional manual red teaming is becoming too slow. Research is now focused on reducing the time to find vulnerabilities from weeks to hours through automated, agent-based security workflows.\n*   **Physics-Grounded Decision Support:** In manufacturing (CNC machining/aerospace), research is trending toward multi-agent architectures that are grounded in physical laws rather than just statistical text patterns, ensuring \"auditable provenance\" for high-stakes decisions.\n*   **Bias Mitigation in Triage:** Large-scale audits (like *EQUITRIAGE*) are investigating whether LLMs reproduce gender biases in emergency department triage, marking a trend toward \"Fairness Audits\" before model deployment.\n\n---\n\n### **3. Notable Trends and Patterns**\n\n1.  **From Chatbots to Agents:** Research has moved past \"how to talk\" to \"how to act.\" The focus is on agents that can navigate the web, execute code, and perform multi-step reasoning without human intervention.\n2.  **Specialized Reasoning Retrieval:** Instead of simple RAG (Retrieval-Augmented Generation), researchers are building \"Reasoning-Intensive Retrievers\" (like the *BRIGHT* benchmark) that find information specifically to solve logical puzzles.\n3.  **High-Precision 3D Vision:** Gaussian Splatting remains the dominant trend in 3D modeling, with researchers finding ways to compress these models for faster, \"feed-forward\" reconstruction of human features.\n4.  **Assorted Precision Training:** To handle massive 3D medical data (like brain tumor scans), researchers are using mixed-precision training techniques to balance the need for high-resolution detail with limited computational resources.\n\n---\n\n### **4. Recommended Next Steps**\n\nTo stay updated on these specific models and research areas, consider the following resources:\n\n*   **Monitor ArXiv (CS.CL and CS.AI):** Watch for papers tagged with \"Agentic Search\" and \"Clinical Safety Scaling.\"\n*   **Explore Open-Source Agent Frameworks:** Keep an eye on the **OpenSeeker** repository and similar deep-search agent projects on GitHub.\n*   **Focus on AI Safety Standards:** Review the emerging \"SaFE-Scale\" and \"EQUITRIAGE\" methodologies if you are working in regulated industries like healthcare or finance.\n*   **3D Gaussian Splatting:** If you are in the creative or vision space, follow the \"HeadsUp\" methodology for the latest in efficient 3D reconstruction."
+}

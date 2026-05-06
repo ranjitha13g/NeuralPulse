@@ -1,0 +1,14 @@
+Place icon PNG files here:
+- icon16.png   (16x16)
+- icon48.png   (48x48)
+- icon128.png  (128x128)
+
+You can generate them using any icon tool or use a simple colored square as placeholder.
+A quick way with Python:
+
+    from PIL import Image, ImageDraw
+    for size in [16, 48, 128]:
+        img = Image.new("RGB", (size, size), "#58a6ff")
+        d = ImageDraw.Draw(img)
+        d.ellipse([size*0.2, size*0.2, size*0.8, size*0.8], fill="#0d1117")
+        img.save(f"icon{size}.png")

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI World Tracker</title>
+  <style>
+    :root {
+      --bg:      #0d1117;
+      --card:    #161b22;
+      --border:  #30363d;
+      --blue:    #58a6ff;
+      --green:   #3fb950;
+      --yellow:  #d29922;
+      --red:     #f85149;
+      --muted:   #7d8590;
+      --text:    #e6edf3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 380px;
+      min-height: 520px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-title {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .live-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: blink 1.5s infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: .3; }
+    }
+
+    /* Open dashboard button */
+    .open-btn {
+      background: var(--blue);
+      color: #0d1117;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .open-btn:hover { opacity: .85; }
+
+    /* Stat row */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+    .stat-lbl { color: var(--muted); font-size: .72rem; margin-top: 3px; }
+
+    /* Section */
+    .section {
+      padding: 0 14px 12px;
+    }
+    .section-title {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Model item */
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .item:last-child { border-bottom: none; }
+    .item-name {
+      font-size: .82rem;
+      color: var(--blue);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 230px;
+    }
+    .item-meta { color: var(--muted); font-size: .75rem; white-space: nowrap; }
+
+    /* Paper item */
+    .paper-item {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .paper-item:last-child { border-bottom: none; }
+    .paper-title {
+      font-size: .82rem;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      color: var(--text);
+    }
+    .paper-meta { color: var(--muted); font-size: .72rem; margin-top: 2px; }
+
+    /* Status bar */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .72rem;
+    }
+    .refresh-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 4px;
+      padding: 3px 8px;
+      cursor: pointer;
+      font-size: .72rem;
+    }
+    .refresh-btn:hover { color: var(--text); border-color: var(--blue); }
+
+    /* Spinner */
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid var(--border);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error */
+    .error { color: var(--red); font-size: .8rem; padding: 8px 0; }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-title">
+    <div class="live-dot"></div>
+    AI World Tracker
+  </div>
+  <a class="open-btn" href="http://localhost:5000" target="_blank">Open Dashboard ↗</a>
+</div>
+
+<!-- Stat cards -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-val" id="s-models"><div class="spinner"></div></div>
+    <div class="stat-lbl">Trending Models</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" id="s-papers"><div class="spinner"></div></div>
+    <div class="stat-lbl">ArXiv Papers (48h)</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" id="s-datasets"><div class="spinner"></div></div>
+    <div class="stat-lbl">Trending Datasets</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" id="s-files"><div class="spinner"></div></div>
+    <div class="stat-lbl">Saved Reports</div>
+  </div>
+</div>
+
+<!-- Trending Models -->
+<div class="section">
+  <div class="section-title">🤗 Trending Models</div>
+  <div id="models-list"><div class="spinner"></div></div>
+</div>
+
+<!-- Latest Papers -->
+<div class="section">
+  <div class="section-title">📄 Latest ArXiv Papers</div>
+  <div id="papers-list"><div class="spinner"></div></div>
+</div>
+
+<!-- Status bar -->
+<div class="status-bar">
+  <span id="last-updated">Loading…</span>
+  <button class="refresh-btn" onclick="loadAll()">↻ Refresh</button>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
